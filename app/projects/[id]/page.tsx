@@ -15,16 +15,19 @@ import {
   MapPin,
   PartyPopper,
   ShieldCheck,
+  Sparkles,
   Users,
 } from "lucide-react";
 import { PublicHeader } from "@/components/issues/public-header";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ProjectAIValidation } from "@/components/projects/project-ai-validation";
 import { useAuth } from "@/components/auth-provider";
 import { toast } from "@/hooks/use-toast";
 import { timeAgo } from "@/components/issues/issue-utils";
 import type { ProjectItem } from "@/components/projects/project-feed";
+import type { ProjectValidationReport } from "@/lib/project-validation-types";
 import {
   dateLabel,
   locationLabel,
@@ -72,6 +75,7 @@ export default function ProjectDetailPage() {
     paidAt?: string | null;
     paymentRef?: string;
   } | null>(null);
+  const [aiValidation, setAiValidation] = useState<ProjectValidationReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
@@ -89,6 +93,7 @@ export default function ProjectDetailPage() {
       setMyMembership(data.myMembership || null);
       setManagement(data.management || null);
       setFunding(data.funding || null);
+      setAiValidation(data.aiValidation || null);
       // Full roster rides on the project payload for the owning NGO.
       setMembers(data.isOwner ? (data.project?.members || []) : []);
       setError("");
@@ -210,6 +215,15 @@ export default function ProjectDetailPage() {
                   Referral verified
                 </span>
               )}
+              {aiValidation && (
+                <span
+                  className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700"
+                  title="Score from the AI validation and report"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  AI validated {aiValidation.score.toFixed(1)}/10
+                </span>
+              )}
             </div>
 
             <h1 className="mt-3 font-serif text-3xl font-bold text-emerald-950">{project.title}</h1>
@@ -247,6 +261,12 @@ export default function ProjectDetailPage() {
 
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
+            <ProjectAIValidation
+              projectId={project.id}
+              initial={aiValidation}
+              canRegenerate={Boolean(user)}
+            />
+
             <Card className="border-emerald-100">
               <CardHeader>
                 <CardTitle className="font-serif text-lg">What volunteers will do</CardTitle>
@@ -415,8 +435,6 @@ export default function ProjectDetailPage() {
                 </CardContent>
               </Card>
             )}
-
-            {management && (management.media?.length || management.notices?.length || management.progress > 0) > 0 ? null : null}
 
             {(management?.media?.length || 0) > 0 || (management?.notices?.length || 0) > 0 ? (
               <Card className="mb-6 border-emerald-100">

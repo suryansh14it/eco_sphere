@@ -7,6 +7,7 @@
     "dev": "next dev",
     "lint": "next lint",
     "seed": "tsx scripts/seed-demo.ts",
+    "ai:backfill": "tsx scripts/backfill-ai-validation.ts",
     "start": "next start"
   },
   "dependencies": {

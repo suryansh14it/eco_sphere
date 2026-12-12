@@ -1,5 +1,6 @@
 import mongoose, { Schema, Document } from 'mongoose';
 import { PROJECT_STATUSES, type ProjectStatus } from '@/lib/project-constants';
+import type { ProjectValidationReport } from '@/lib/project-validation-types';
 
 /**
  * A volunteer role needs a concrete number of openings - NGOs commit to exact
@@ -44,6 +45,11 @@ export interface IProject extends Document {
   referralVerifiedAt: Date;
   /** Linked reports on the public issue board. */
   issueIds: mongoose.Types.ObjectId[];
+  /**
+   * Latest AI validation and report. Generated on first view (deterministic
+   * reviewer) and optionally regenerated with a live model.
+   */
+  aiValidation?: ProjectValidationReport;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -67,6 +73,81 @@ const RoleSchema = new Schema<IRole>(
     slots: { type: Number, required: true, min: 1, max: 500 },
   },
   { _id: true }
+);
+
+const ValidationDimensionSchema = new Schema(
+  {
+    key: { type: String, required: true },
+    label: { type: String, required: true },
+    score: { type: Number, required: true, min: 0, max: 10 },
+    note: { type: String, required: true, maxlength: 800 },
+  },
+  { _id: false }
+);
+
+const ValidationRiskSchema = new Schema(
+  {
+    title: { type: String, required: true, maxlength: 160 },
+    detail: { type: String, required: true, maxlength: 800 },
+    severity: { type: String, enum: ['low', 'medium', 'high'], required: true },
+  },
+  { _id: false }
+);
+
+const ValidationSdgSchema = new Schema(
+  {
+    code: { type: String, required: true },
+    label: { type: String, required: true },
+  },
+  { _id: false }
+);
+
+const ValidationImpactSchema = new Schema(
+  {
+    label: { type: String, required: true },
+    value: { type: String, required: true },
+  },
+  { _id: false }
+);
+
+const ValidationCheckSchema = new Schema(
+  {
+    label: { type: String, required: true },
+    status: { type: String, enum: ['pass', 'watch', 'fail'], required: true },
+    note: { type: String, required: true, maxlength: 400 },
+  },
+  { _id: false }
+);
+
+/**
+ * Stored AI review. Kept embedded on the project so the public detail page can
+ * render it without another round trip, and so re-seeding refreshes it with
+ * the project.
+ */
+const ProjectValidationSchema = new Schema(
+  {
+    score: { type: Number, required: true, min: 0, max: 10 },
+    verdict: {
+      type: String,
+      enum: ['strong', 'viable', 'conditional', 'high_risk'],
+      required: true,
+    },
+    headline: { type: String, required: true, maxlength: 200 },
+    summary: { type: String, required: true, maxlength: 4000 },
+    confidence: { type: Number, required: true, min: 0, max: 100 },
+    dimensions: { type: [ValidationDimensionSchema], default: [] },
+    strengths: { type: [String], default: [] },
+    risks: { type: [ValidationRiskSchema], default: [] },
+    recommendations: { type: [String], default: [] },
+    sdgs: { type: [ValidationSdgSchema], default: [] },
+    impact: { type: [ValidationImpactSchema], default: [] },
+    checks: { type: [ValidationCheckSchema], default: [] },
+    methodology: { type: String, required: true, maxlength: 2000 },
+    model: { type: String, required: true },
+    generatedAt: { type: Date, required: true },
+    version: { type: Number, required: true, default: 1 },
+  },
+  { _id: false }
 );
 
 const ProjectSchema = new Schema<IProject>(
@@ -108,6 +189,7 @@ const ProjectSchema = new Schema<IProject>(
     referralId: { type: String, required: true },
     referralVerifiedAt: { type: Date, required: true },
     issueIds: [{ type: Schema.Types.ObjectId, ref: 'Issue' }],
+    aiValidation: { type: ProjectValidationSchema, default: undefined },
   },
   { timestamps: true }
 );

@@ -157,6 +157,11 @@ export function serializeProject(
     totalSlots: roles.reduce((sum: number, role: any) => sum + role.slots, 0),
     totalFilled: roles.reduce((sum: number, role: any) => sum + role.filled, 0),
     isReferralVerified: Boolean(project.referralVerifiedAt),
+    aiScore:
+      project.aiValidation && typeof project.aiValidation.score === 'number'
+        ? project.aiValidation.score
+        : null,
+    aiVerdict: project.aiValidation?.verdict || null,
     createdAt: project.createdAt,
     updatedAt: project.updatedAt,
   };

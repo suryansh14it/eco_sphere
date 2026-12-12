@@ -137,6 +137,7 @@ async function main() {
   const { default: NGOLocalInitiative } = await import("@/models/NgoFundRequest");
   const { default: Issue } = await import("@/models/Issue");
   const { default: IssueUpdate } = await import("@/models/IssueUpdate");
+  const { heuristicProjectValidation } = await import("@/lib/project-validation");
 
   await connectDB();
   const dbName = mongoose.connection.db?.databaseName || "unknown";
@@ -813,6 +814,44 @@ async function main() {
     await Project.collection.updateOne(
       { _id: project._id },
       { $set: { createdAt, updatedAt: seed.completedDaysAgo ? daysAgo(seed.completedDaysAgo) : daysAgo(Math.max(1, seed.daysAgo - 20)) } }
+    );
+
+    // AI validation and report. Seeded with the deterministic reviewer so the
+    // demo has a complete, project-specific report for every card immediately.
+    const validation = heuristicProjectValidation({
+      id: String(project._id),
+      title: seed.title,
+      description: seed.description,
+      category: seed.category,
+      source: seed.owner === "gov" ? "government" : "ngo",
+      organization: owner.name,
+      location: seed.location,
+      roles: seed.roles.map((role) => ({ title: role.title, slots: role.slots })),
+      status,
+      startsAt: daysAgo(seed.daysAgo - 5),
+      endsAt: seed.completedDaysAgo ? daysAgo(seed.completedDaysAgo) : daysAgo(-30),
+      progress: seed.progress,
+      linkedIssues: 0,
+      referralVerified: true,
+      funding: seed.request
+        ? {
+            amount: seed.request.funding,
+            proposed: seed.request.proposed,
+            timeline: seed.request.timeline,
+            commission: seed.request.commission,
+            summary: seed.request.summary,
+            impact: seed.request.impact,
+            plan: seed.request.plan,
+            team: seed.request.team,
+            experience: seed.request.experience,
+            state: seed.request.state,
+          }
+        : undefined,
+      generatedAt: daysAgo(Math.max(1, seed.daysAgo - 3)),
+    });
+    await Project.collection.updateOne(
+      { _id: project._id },
+      { $set: { aiValidation: validation } }
     );
 
     // ---- memberships ----

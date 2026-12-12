@@ -15,6 +15,7 @@ import {
   Loader2,
   MapPin,
   Search,
+  Sparkles,
   Trash2,
   TreePine,
   Users,
@@ -71,6 +72,9 @@ export interface ProjectItem {
   endsAt?: string | null;
   status: string;
   isReferralVerified?: boolean;
+  aiScore?: number | null;
+  aiVerdict?: string | null;
+  issueIds?: string[];
   roles: RoleItem[];
   members?: VolunteerMember[];
   totalSlots: number;
@@ -345,14 +349,25 @@ export function ProjectFeed({ mode = "public" }: ProjectFeedProps) {
                           </span>
                         </div>
                       </div>
-                      {project.isReferralVerified && (
-                        <span
-                          className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700"
-                          title="Referral ID verified with a government office"
-                        >
-                          ✓ Referral
-                        </span>
-                      )}
+                      <div className="flex flex-col items-end gap-1">
+                        {typeof project.aiScore === "number" && (
+                          <span
+                            className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700"
+                            title="Score from the AI validation and report"
+                          >
+                            <Sparkles className="h-3 w-3" />
+                            {project.aiScore.toFixed(1)}/10 AI
+                          </span>
+                        )}
+                        {project.isReferralVerified && (
+                          <span
+                            className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700"
+                            title="Referral ID verified with a government office"
+                          >
+                            ✓ Referral
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     <div>

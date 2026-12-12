@@ -119,6 +119,7 @@ export async function GET(
       myMembership,
       management,
       funding,
+      aiValidation: project.aiValidation || null,
     });
   } catch (error: any) {
     console.error('Error fetching project:', error);
