@@ -215,13 +215,13 @@ async function main() {
   const gov = await User.create({
     email: "gov@ecosphere.dev",
     password: DEMO_PASSWORD,
-    name: "Dr. Meera Kapoor",
+    name: "Dr. Anirban Chatterjee",
     role: "government",
     department: "Environment & Climate Change",
-    position: "Director, Urban Green Mission",
-    governmentId: "GOV-2026-014",
+    position: "Director, Kolkata Urban Greening Mission",
+    governmentId: "WB-GOV-2026-014",
     phone: "+91 98300 11223",
-    bio: "Leads the state urban greening and air-quality programmes.",
+    bio: "Leads Kolkata's urban greening, wetland protection and air-quality programmes.",
     isVerified: true,
     profileImage: avatar(47),
   });
@@ -231,12 +231,12 @@ async function main() {
     password: DEMO_PASSWORD,
     name: "Ananya Sen",
     role: "ngo",
-    organizationName: "Green Bharat Foundation",
+    organizationName: "Sabuj Bangla Foundation",
     registrationNumber: "WB/2016/0198421",
     focusAreas: ["waste management", "urban forests", "water bodies"],
-    location: "Kolkata, West Bengal",
+    location: "Ballygunge, Kolkata",
     phone: "+91 98310 44556",
-    bio: "Community-led restoration across the Kolkata wetlands.",
+    bio: "Community-led wetland, lake and waste projects across Kolkata and the Sundarbans.",
     isVerified: true,
     profileImage: avatar(32),
   });
@@ -244,14 +244,14 @@ async function main() {
   const ngoPrakriti = await User.create({
     email: "prakriti@ecosphere.dev",
     password: DEMO_PASSWORD,
-    name: "Rohan Deshmukh",
+    name: "Arindam Ghosh",
     role: "ngo",
-    organizationName: "Prakriti Sanrakshan Trust",
-    registrationNumber: "MH/2014/0077320",
+    organizationName: "Prakriti Raksha Trust",
+    registrationNumber: "WB/2014/0077320",
     focusAreas: ["wildlife", "forest restoration", "climate education"],
-    location: "Pune, Maharashtra",
-    phone: "+91 98220 77881",
-    bio: "Native-species nurseries and citizen-science habitat surveys.",
+    location: "Salt Lake, Kolkata",
+    phone: "+91 98301 77881",
+    bio: "Native-species nurseries, bird surveys and habitat restoration across southern Bengal.",
     isVerified: true,
     profileImage: avatar(12),
   });
@@ -259,14 +259,14 @@ async function main() {
   const ngoNeer = await User.create({
     email: "neer@ecosphere.dev",
     password: DEMO_PASSWORD,
-    name: "Kavya Iyer",
+    name: "Rituparna Das",
     role: "ngo",
-    organizationName: "Neer Foundation",
-    registrationNumber: "TN/2018/0114592",
+    organizationName: "Neer Sathi Foundation",
+    registrationNumber: "WB/2018/0114592",
     focusAreas: ["water conservation", "lake restoration", "sanitation"],
-    location: "Chennai, Tamil Nadu",
-    phone: "+91 94440 66554",
-    bio: "Bringing urban water bodies back to life with neighbourhood groups.",
+    location: "Behala, Kolkata",
+    phone: "+91 98311 66554",
+    bio: "Reviving the Adi Ganga and neighbourhood ponds with citizen groups.",
     isVerified: true,
     profileImage: avatar(5),
   });
@@ -274,23 +274,23 @@ async function main() {
   const communitySeed = [
     {
       email: "user@ecosphere.dev",
-      name: "Aarav Mehta",
-      city: "Bengaluru, Karnataka",
+      name: "Arnab Mukherjee",
+      city: "Ballygunge, Kolkata",
       interests: ["tree planting", "lake cleanups", "waste segregation"],
       xp: 7840,
       impact: { treesPlanted: 34, co2Offset: 268, waterSaved: 940 },
       achievements: ["first_project", "green_warrior", "quiz_master", "seven_day_streak"],
       image: 13,
     },
-    { email: "isha@ecosphere.dev", name: "Isha Nair", city: "Kochi, Kerala", interests: ["mangroves", "coastal cleanups"], xp: 4620, impact: { treesPlanted: 18, co2Offset: 140, waterSaved: 610 }, achievements: ["first_project", "coastal_guardian"], image: 44 },
-    { email: "kabir@ecosphere.dev", name: "Kabir Rao", city: "Pune, Maharashtra", interests: ["wildlife", "birding"], xp: 3920, impact: { treesPlanted: 12, co2Offset: 96, waterSaved: 280 }, achievements: ["first_project", "citizen_scientist"], image: 15 },
-    { email: "diya@ecosphere.dev", name: "Diya Sharma", city: "Kolkata, West Bengal", interests: ["composting", "urban forests"], xp: 3380, impact: { treesPlanted: 22, co2Offset: 115, waterSaved: 330 }, achievements: ["first_project", "compost_champion"], image: 45 },
-    { email: "vivaan@ecosphere.dev", name: "Vivaan Gupta", city: "Delhi NCR", interests: ["air quality", "river cleanups"], xp: 2950, impact: { treesPlanted: 9, co2Offset: 82, waterSaved: 190 }, achievements: ["first_project"], image: 11 },
-    { email: "meher@ecosphere.dev", name: "Meher Kaur", city: "Chandigarh, Punjab", interests: ["school clubs", "waste audits"], xp: 2540, impact: { treesPlanted: 14, co2Offset: 61, waterSaved: 210 }, achievements: ["first_project", "youth_leader"], image: 24 },
-    { email: "arjun@ecosphere.dev", name: "Arjun Pillai", city: "Chennai, Tamil Nadu", interests: ["water bodies", "photography"], xp: 2210, impact: { treesPlanted: 7, co2Offset: 48, waterSaved: 260 }, achievements: ["first_project"], image: 51 },
-    { email: "zoya@ecosphere.dev", name: "Zoya Khan", city: "Hyderabad, Telangana", interests: ["lake restoration", "cycling"], xp: 1880, impact: { treesPlanted: 11, co2Offset: 39, waterSaved: 170 }, achievements: ["first_project"], image: 26 },
-    { email: "aditya@ecosphere.dev", name: "Aditya Verma", city: "Mumbai, Maharashtra", interests: ["mangroves", "waste management"], xp: 1560, impact: { treesPlanted: 6, co2Offset: 31, waterSaved: 120 }, achievements: ["first_project"], image: 33 },
-    { email: "naina@ecosphere.dev", name: "Naina Bose", city: "Howrah, West Bengal", interests: ["urban forests", "community gardens"], xp: 1240, impact: { treesPlanted: 8, co2Offset: 24, waterSaved: 95 }, achievements: ["first_project"], image: 20 },
+    { email: "isha@ecosphere.dev", name: "Ishani Roy", city: "Behala, Kolkata", interests: ["mangroves", "river cleanups"], xp: 4620, impact: { treesPlanted: 18, co2Offset: 140, waterSaved: 610 }, achievements: ["first_project", "coastal_guardian"], image: 44 },
+    { email: "kabir@ecosphere.dev", name: "Kaushik Bose", city: "Salt Lake, Kolkata", interests: ["wildlife", "birding"], xp: 3920, impact: { treesPlanted: 12, co2Offset: 96, waterSaved: 280 }, achievements: ["first_project", "citizen_scientist"], image: 15 },
+    { email: "diya@ecosphere.dev", name: "Diya Sengupta", city: "Tollygunge, Kolkata", interests: ["composting", "urban forests"], xp: 3380, impact: { treesPlanted: 22, co2Offset: 115, waterSaved: 330 }, achievements: ["first_project", "compost_champion"], image: 45 },
+    { email: "vivaan@ecosphere.dev", name: "Bikram Das", city: "Howrah, West Bengal", interests: ["air quality", "river cleanups"], xp: 2950, impact: { treesPlanted: 9, co2Offset: 82, waterSaved: 190 }, achievements: ["first_project"], image: 11 },
+    { email: "meher@ecosphere.dev", name: "Moumita Ghosh", city: "Barasat, North 24 Parganas", interests: ["school clubs", "waste audits"], xp: 2540, impact: { treesPlanted: 14, co2Offset: 61, waterSaved: 210 }, achievements: ["first_project", "youth_leader"], image: 24 },
+    { email: "arjun@ecosphere.dev", name: "Arindam Naskar", city: "Jadavpur, Kolkata", interests: ["water bodies", "photography"], xp: 2210, impact: { treesPlanted: 7, co2Offset: 48, waterSaved: 260 }, achievements: ["first_project"], image: 51 },
+    { email: "zoya@ecosphere.dev", name: "Zoya Khatun", city: "Metiabruz, Kolkata", interests: ["lake restoration", "cycling"], xp: 1880, impact: { treesPlanted: 11, co2Offset: 39, waterSaved: 170 }, achievements: ["first_project"], image: 26 },
+    { email: "aditya@ecosphere.dev", name: "Aditya Bhowmik", city: "Dum Dum, Kolkata", interests: ["mangroves", "waste management"], xp: 1560, impact: { treesPlanted: 6, co2Offset: 31, waterSaved: 120 }, achievements: ["first_project"], image: 33 },
+    { email: "naina@ecosphere.dev", name: "Nandini Bose", city: "Sonarpur, South 24 Parganas", interests: ["urban forests", "community gardens"], xp: 1240, impact: { treesPlanted: 8, co2Offset: 24, waterSaved: 95 }, achievements: ["first_project"], image: 20 },
   ];
 
   const community: any[] = [];
@@ -540,7 +540,7 @@ async function main() {
       description:
         "Weekend plastic collection along the Hooghly ghats with segregation at source and a waste-audit dashboard shared with the municipality.",
       category: "pollution",
-      location: { address: "Bagbazar ghat", district: "Howrah", state: "West Bengal", latitude: 22.6, longitude: 88.37 },
+      location: { address: "Ahiritola–Bagbazar ghats", district: "Kolkata", state: "West Bengal", latitude: 22.595, longitude: 88.362 },
       roles: [
         { title: "Cleanup Volunteer", description: "Ghat and riverbank collection", slots: 24 },
         { title: "Waste Auditor", description: "Weighing, segregation and data entry", slots: 4 },
@@ -601,11 +601,11 @@ async function main() {
     },
     {
       owner: "prakriti",
-      title: "Western Ghats Native Nursery",
+      title: "Canning Mangrove Nursery",
       description:
-        "A 20,000-sapling native nursery supplying reforestation sites across the northern Western Ghats, with seed collection and community training.",
+        "A 20,000-sapling mangrove nursery at Canning that supplies restoration sites across the Indian Sundarbans, with seed collection and training for local growers.",
       category: "deforestation",
-      location: { address: "Mulshi valley nursery", district: "Pune", state: "Maharashtra", latitude: 18.49, longitude: 73.51 },
+      location: { address: "Canning mangrove nursery, Matla river", district: "South 24 Parganas", state: "West Bengal", latitude: 22.31, longitude: 88.66 },
       roles: [
         { title: "Nursery Volunteer", description: "Potting, watering and sapling care", slots: 20 },
         { title: "Seed Collector", description: "Native seed collection with local guides", slots: 8 },
@@ -614,7 +614,7 @@ async function main() {
       joined: 10,
       progress: 35,
       photos: PHOTOS.nursery,
-      notices: [{ title: "Monsoon potting schedule", body: "Potting shifts run Tuesday to Saturday, 7–11 AM." }],
+      notices: [{ title: "Monsoon potting schedule", body: "Potting shifts run Tuesday to Saturday, 7–11 AM at the Canning nursery." }],
       request: {
         state: "approved",
         funding: "₹15L",
@@ -623,9 +623,9 @@ async function main() {
         timeline: "14 months",
         commission: "7%",
         summary:
-          "Build a 20,000-sapling native nursery and train 40 community growers to supply restoration sites across four districts.",
+          "Build a 20,000-sapling mangrove nursery at Canning and train 40 community growers to supply restoration sites across four Sundarban blocks.",
         impact: "20,000 saplings, 40 trained growers, 60 hectares of future restoration.",
-        plan: "Nursery setup, mother-tree mapping, seed collection, grower training and a supply agreement with the forest department.",
+        plan: "Nursery setup, mother-tree mapping, seed collection with local guides, grower training and a supply agreement with the Sundarban Biosphere Reserve.",
         team: 22,
         experience: "advanced",
         note: "Approved; release linked to the first 5,000 saplings being ready.",
@@ -633,11 +633,11 @@ async function main() {
     },
     {
       owner: "prakriti",
-      title: "Bird Count & Habitat Survey",
+      title: "Bird Count at East Kolkata Wetlands",
       description:
-        "Citizen-science bird counts across four wetlands, producing a habitat health index for the state forest department.",
+        "Citizen-science bird counts across the East Kolkata Wetlands, producing a habitat health index for the state biodiversity board.",
       category: "wildlife",
-      location: { address: "Bhigwan wetland complex", district: "Pune", state: "Maharashtra", latitude: 18.3, longitude: 74.77 },
+      location: { address: "Bamanghata, East Kolkata Wetlands", district: "South 24 Parganas", state: "West Bengal", latitude: 22.51, longitude: 88.45 },
       roles: [
         { title: "Bird Surveyor", description: "Point counts and species logging", slots: 16 },
         { title: "Data Volunteer", description: "Clean and visualise survey data", slots: 4 },
@@ -654,8 +654,8 @@ async function main() {
         proposed: "₹7L",
         timeline: "12 months",
         commission: "5%",
-        summary: "Four-season bird counts and a habitat health index for four wetlands, shared with the forest department.",
-        impact: "4 wetlands, 180 species records, 1 published habitat index.",
+        summary: "Four-season bird counts across the East Kolkata Wetlands and a habitat health index shared with the state biodiversity board.",
+        impact: "4 wetland blocks, 180 species records, 1 published habitat index.",
         plan: "Train 20 citizen scientists, run quarterly counts, publish open data and a management brief.",
         team: 14,
         experience: "intermediate",
@@ -664,11 +664,11 @@ async function main() {
     },
     {
       owner: "neer",
-      title: "Cooum River Restoration Phase II",
+      title: "Adi Ganga Restoration Phase II",
       description:
-        "Second phase of the Cooum clean-up: floating booms, bank stabilisation with vetiver, and a water-quality monitoring network.",
+        "Second phase of the Adi Ganga clean-up: floating booms, bank stabilisation with vetiver, and a water-quality monitoring network through Tollygunge and Kalighat.",
       category: "water",
-      location: { address: "Cooum river, Anna Salai stretch", district: "Chennai", state: "Tamil Nadu", latitude: 13.06, longitude: 80.27 },
+      location: { address: "Adi Ganga, Tollygunge–Kalighat stretch", district: "Kolkata", state: "West Bengal", latitude: 22.505, longitude: 88.345 },
       roles: [
         { title: "River Volunteer", description: "Boom maintenance and bank planting", slots: 25 },
         { title: "Water Monitor", description: "Weekly sampling at five points", slots: 6 },
@@ -677,7 +677,7 @@ async function main() {
       joined: 12,
       progress: 55,
       photos: PHOTOS.chennai,
-      notices: [{ title: "Boom installation complete", body: "Three floating booms are now capturing waste before the Napier bridge stretch." }],
+      notices: [{ title: "Boom installation complete", body: "Three floating booms are now capturing waste before the Tollygunge bridge stretch." }],
       request: {
         state: "funded",
         funding: "₹21L",
@@ -686,7 +686,7 @@ async function main() {
         timeline: "16 months",
         commission: "8%",
         summary:
-          "Scale the Cooum clean-up to a 3.2 km stretch with three booms, vetiver bank stabilisation and a five-point water-quality network.",
+          "Scale the Adi Ganga clean-up to a 3.2 km stretch with three booms, vetiver bank stabilisation and a five-point water-quality network.",
         impact: "3.2 km restored, 5 monitoring points, 1,200 volunteers mobilised.",
         plan: "Boom fabrication, bank treatment, volunteer training, weekly sampling and a public dashboard.",
         team: 34,
@@ -696,11 +696,11 @@ async function main() {
     },
     {
       owner: "neer",
-      title: "Temple Tank Recharge Project",
+      title: "Dakshineswar Ghat & Temple Pond Revival",
       description:
-        "Reviving a 300-year-old temple tank through desilting, catchment treatment and community stewardship.",
+        "Reviving the heritage ghat and temple pond at Dakshineswar through desilting, catchment treatment and community stewardship.",
       category: "water",
-      location: { address: "Vandiyur temple tank", district: "Madurai", state: "Tamil Nadu", latitude: 9.93, longitude: 78.12 },
+      location: { address: "Dakshineswar temple ghat, Hooghly", district: "North 24 Parganas", state: "West Bengal", latitude: 22.655, longitude: 88.357 },
       roles: [
         { title: "Restoration Volunteer", description: "Desilting and bund repair", slots: 20 },
         { title: "Community Liaison", description: "Temple committee and neighbourhood coordination", slots: 4 },
@@ -711,10 +711,10 @@ async function main() {
       progress: 100,
       completedDaysAgo: 75,
       summary:
-        "The tank now holds water through the year again. Desilting restored 4.8 million litres of storage, and the temple committee runs monthly maintenance days with 60 households.",
+        "The pond now holds water through the year again. Desilting restored 4.8 million litres of storage, and the temple committee runs monthly maintenance days with 60 households.",
       photos: PHOTOS.temple,
-      documents: [{ title: "Tank revival completion report", url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" }],
-      notices: [{ title: "First full tank in 14 years", body: "Monsoon inflow filled the tank to 80% capacity. Maintenance days continue on the first Sunday." }],
+      documents: [{ title: "Pond revival completion report", url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" }],
+      notices: [{ title: "First full pond in 14 years", body: "Monsoon inflow filled the pond to 80% capacity. Maintenance days continue on the first Sunday." }],
       request: {
         state: "funded",
         funding: "₹11L",
@@ -722,7 +722,7 @@ async function main() {
         proposed: "₹11L",
         timeline: "9 months",
         commission: "6%",
-        summary: "Desilt and restore a heritage temple tank, recharging the neighbourhood aquifer.",
+        summary: "Desilt and restore the heritage ghat and temple pond, recharging the neighbourhood aquifer.",
         impact: "4.8 million litres of storage, 60 households engaged, 1 heritage site revived.",
         plan: "Desilting, bund repair, catchment treatment and a community maintenance fund.",
         team: 21,
@@ -749,11 +749,11 @@ async function main() {
     },
     {
       owner: "gov",
-      title: "Yamuna Ghat Cleanliness Drive",
+      title: "Hooghly Ghat Cleanliness Drive",
       description:
-        "A 12-week drive across six ghats — waste collection, idol-immersion site cleanup, and public bins with segregation signage.",
+        "A 12-week drive across six Hooghly ghats — waste collection, idol-immersion site cleanup, and public bins with segregation signage.",
       category: "water",
-      location: { address: "Yamuna ghats, ITO stretch", district: "New Delhi", state: "Delhi", latitude: 28.62, longitude: 77.24 },
+      location: { address: "Ahiritola–Bagbazar ghats", district: "Kolkata", state: "West Bengal", latitude: 22.595, longitude: 88.362 },
       roles: [
         { title: "Cleanup Volunteer", description: "Ghat and riverbank cleanup", slots: 40 },
         { title: "Logistics", description: "Bags, gloves, transport and refreshments", slots: 6 },
@@ -769,9 +769,9 @@ async function main() {
       owner: "gov",
       title: "Plastic-Free Market Campaign",
       description:
-        "Working with 40 market associations to replace single-use plastic bags with cloth bags and set up returnable crate systems.",
+        "Working with 40 market associations across Gariahat and Hatibagan to replace single-use plastic bags with cloth bags and set up returnable crate systems.",
       category: "waste",
-      location: { address: "Dadar market", district: "Mumbai", state: "Maharashtra", latitude: 19.02, longitude: 72.84 },
+      location: { address: "Gariahat market", district: "Kolkata", state: "West Bengal", latitude: 22.518, longitude: 88.366 },
       roles: [
         { title: "Market Volunteer", description: "Vendor outreach and bag distribution", slots: 20 },
       ],
@@ -955,10 +955,10 @@ async function main() {
       ngoCommission: cfg.commission,
       upiId:
         row.owner.email === "ngo@ecosphere.dev"
-          ? "greenbharat@upi"
+          ? "sabujbangla@upi"
           : row.owner.email === "prakriti@ecosphere.dev"
-            ? "prakrititrust@upi"
-            : "neerfoundation@upi",
+            ? "prakritiraksha@upi"
+            : "neersathi@upi",
       department: "Environment & Climate Change",
       proposalSummary: cfg.summary,
       expectedImpact: cfg.impact,
@@ -1015,7 +1015,7 @@ async function main() {
       media: PHOTOS.issueWaste,
       ai: { confidence: 0.94, impactType: "waste", feedback: "Burning mixed waste releases dioxins and fine particulate matter. Escalated for a same-day inspection.", severity: 8 },
       updates: [
-        { author: "green", type: "adoption", body: "Green Bharat Foundation adopted the site and scheduled a first clean-up with the market committee." },
+        { author: "green", type: "adoption", body: "Sabuj Bangla Foundation adopted the site and scheduled a first clean-up with the market committee." },
         { author: "gov", type: "status_change", body: "Municipal solid waste team inspected the site and issued a notice to the market association.", toStatus: "in_progress" },
         { author: "user", type: "comment", body: "The burning has stopped for three evenings. Please keep the inspection going." },
       ],
@@ -1040,12 +1040,12 @@ async function main() {
     },
     {
       reporter: 4,
-      title: "Illegal tree felling near Aarey Colony",
+      title: "Illegal tree felling near Chintamani Kar Bird Sanctuary",
       description:
-        "At least six mature trees have been cut in the last two nights near the pipeline road. Fresh stumps are visible and a tempo was seen leaving with logs.",
+        "At least six mature trees have been cut in the last two nights along the boundary road of the sanctuary. Fresh stumps are visible and a tempo was seen leaving with logs.",
       category: "deforestation",
       severity: 9,
-      location: { address: "Pipeline Road, Aarey Colony", district: "Mumbai", state: "Maharashtra", latitude: 19.14, longitude: 72.87 },
+      location: { address: "Chintamani Kar Bird Sanctuary, Narendrapur", district: "South 24 Parganas", state: "West Bengal", latitude: 22.44, longitude: 88.43 },
       status: "triaged",
       daysAgo: 5,
       ngo: null,
@@ -1058,12 +1058,12 @@ async function main() {
     },
     {
       reporter: 7,
-      title: "Sewage discharge into Cooum river",
+      title: "Sewage discharge into Adi Ganga",
       description:
-        "Untreated grey water is flowing from a broken municipal line directly into the Cooum near the Anna Salai bridge. The smell has worsened over the past week.",
+        "Untreated grey water is flowing from a broken municipal line directly into the Adi Ganga near the Tollygunge bridge. The smell has worsened over the past week.",
       category: "water",
       severity: 8,
-      location: { address: "Anna Salai bridge, Cooum river", district: "Chennai", state: "Tamil Nadu", latitude: 13.06, longitude: 80.27 },
+      location: { address: "Tollygunge bridge, Adi Ganga", district: "Kolkata", state: "West Bengal", latitude: 22.505, longitude: 88.345 },
       status: "in_progress",
       daysAgo: 22,
       ngo: "neer",
@@ -1071,18 +1071,18 @@ async function main() {
       media: PHOTOS.issueWater,
       ai: { confidence: 0.92, impactType: "water", feedback: "Visible sewage discharge with a strong odour. Public-health risk; escalate to the sanitation department.", severity: 8 },
       updates: [
-        { author: "neer", type: "adoption", body: "Neer Foundation adopted the stretch and installed a temporary silt trap before the bridge." },
+        { author: "neer", type: "adoption", body: "Neer Sathi Foundation adopted the stretch and installed a temporary silt trap before the bridge." },
         { author: "gov", type: "status_change", body: "Sanitation department has scheduled a line repair this week.", toStatus: "in_progress" },
       ],
     },
     {
       reporter: 2,
-      title: "Construction dust near Whitefield",
+      title: "Construction dust near New Town",
       description:
         "A large construction site is running without dust screens. Fine dust covers parked cars and the playground of the adjacent school every afternoon.",
       category: "air",
       severity: 6,
-      location: { address: "Whitefield main road", district: "Bengaluru", state: "Karnataka", latitude: 12.97, longitude: 77.75 },
+      location: { address: "Action Area II, New Town", district: "North 24 Parganas", state: "West Bengal", latitude: 22.58, longitude: 88.46 },
       status: "verified",
       daysAgo: 3,
       ngo: null,
@@ -1095,12 +1095,12 @@ async function main() {
     },
     {
       reporter: 5,
-      title: "Plastic waste along Marina Beach",
+      title: "Plastic waste along Babughat–Prinsep Ghat",
       description:
-        "A fresh tide line of plastic bottles and wrappers has washed up along the northern stretch of Marina Beach after the weekend.",
+        "A fresh tide line of plastic bottles and wrappers has washed up along the Hooghly riverfront between Babughat and Prinsep Ghat after the weekend.",
       category: "waste",
       severity: 5,
-      location: { address: "Marina Beach, northern stretch", district: "Chennai", state: "Tamil Nadu", latitude: 13.05, longitude: 80.28 },
+      location: { address: "Babughat–Prinsep Ghat riverfront", district: "Kolkata", state: "West Bengal", latitude: 22.555, longitude: 88.335 },
       status: "resolved",
       daysAgo: 30,
       ngo: "neer",
@@ -1114,12 +1114,12 @@ async function main() {
     },
     {
       reporter: 1,
-      title: "Dead fish in Ulsoor Lake",
+      title: "Dead fish in Subhas Sarobar",
       description:
         "Several dozen dead fish are floating near the western bank. The water looks green and there is a strong algal smell early in the morning.",
       category: "water",
       severity: 7,
-      location: { address: "Ulsoor Lake, western bank", district: "Bengaluru", state: "Karnataka", latitude: 12.98, longitude: 77.62 },
+      location: { address: "Subhas Sarobar, Beliaghata", district: "Kolkata", state: "West Bengal", latitude: 22.565, longitude: 88.39 },
       status: "reported",
       daysAgo: 1,
       ngo: null,
@@ -1130,12 +1130,12 @@ async function main() {
     },
     {
       reporter: 8,
-      title: "Illegal dumping near Yamuna bank",
+      title: "Illegal dumping near East Kolkata Wetlands",
       description:
-        "Construction debris and household waste are being dumped on the floodplain behind the metro depot. The pile has doubled in size this week.",
+        "Construction debris and household waste are being dumped on the wetland edge behind Bamanghata. The pile has doubled in size this week.",
       category: "waste",
       severity: 6,
-      location: { address: "Yamuna floodplain, near metro depot", district: "New Delhi", state: "Delhi", latitude: 28.62, longitude: 77.24 },
+      location: { address: "Bamanghata, East Kolkata Wetlands", district: "South 24 Parganas", state: "West Bengal", latitude: 22.52, longitude: 88.45 },
       status: "triaged",
       daysAgo: 6,
       ngo: null,
@@ -1143,17 +1143,17 @@ async function main() {
       media: PHOTOS.issueWaste,
       ai: { confidence: 0.87, impactType: "waste", feedback: "Dumping on a floodplain blocks drainage and pollutes the river. Route to the floodplain authority.", severity: 6 },
       updates: [
-        { author: "gov", type: "status_change", body: "Routed to the floodplain management cell for clearance and fencing.", toStatus: "triaged" },
+        { author: "gov", type: "status_change", body: "Routed to the East Kolkata Wetlands Management Authority for clearance and fencing.", toStatus: "triaged" },
       ],
     },
     {
       reporter: 9,
-      title: "Open burning of e-waste in Seelampur",
+      title: "Open burning of e-waste in Tangra",
       description:
         "Cable insulation and circuit boards are being burned in the open behind the scrap market. The smoke is visible from the main road every evening.",
       category: "pollution",
       severity: 8,
-      location: { address: "Seelampur scrap market", district: "New Delhi", state: "Delhi", latitude: 28.67, longitude: 77.27 },
+      location: { address: "Tangra scrap market", district: "Kolkata", state: "West Bengal", latitude: 22.555, longitude: 88.385 },
       status: "assigned",
       daysAgo: 9,
       ngo: "green",
@@ -1161,17 +1161,17 @@ async function main() {
       media: PHOTOS.issueWaste,
       ai: { confidence: 0.95, impactType: "air", feedback: "Open e-waste burning releases heavy metals and dioxins. Urgent inspection recommended.", severity: 9 },
       updates: [
-        { author: "green", type: "adoption", body: "Adopted jointly with a local toxics watchdog; air sampling begins this week." },
+        { author: "green", type: "adoption", body: "Sabuj Bangla Foundation adopted the site jointly with a local toxics watchdog; air sampling begins this week." },
       ],
     },
     {
       reporter: 4,
-      title: "Encroachment on Aravalli green belt",
+      title: "Encroachment on Hooghly floodplain",
       description:
-        "A boundary wall and storage sheds have come up inside the notified green belt. Fresh earthwork started last weekend.",
+        "A boundary wall and storage sheds have come up inside the notified floodplain at Budge Budge. Fresh earthwork started last weekend.",
       category: "encroachment",
       severity: 7,
-      location: { address: "Aravalli green belt, Gurugram", district: "Gurugram", state: "Haryana", latitude: 28.46, longitude: 77.03 },
+      location: { address: "Budge Budge, Hooghly floodplain", district: "South 24 Parganas", state: "West Bengal", latitude: 22.48, longitude: 88.18 },
       status: "verified",
       daysAgo: 4,
       ngo: null,
@@ -1303,11 +1303,11 @@ async function main() {
    Public issues       ${counts.issues}
 
 🔑 Demo logins — password: ${DEMO_PASSWORD}
-   Government   gov@ecosphere.dev       (Dr. Meera Kapoor)
-   NGO          ngo@ecosphere.dev       (Green Bharat Foundation)
-   NGO          prakriti@ecosphere.dev  (Prakriti Sanrakshan Trust)
-   NGO          neer@ecosphere.dev      (Neer Foundation)
-   Community    user@ecosphere.dev      (Aarav Mehta — 7,840 XP)
+   Government   gov@ecosphere.dev       (Dr. Anirban Chatterjee)
+   NGO          ngo@ecosphere.dev       (Sabuj Bangla Foundation)
+   NGO          prakriti@ecosphere.dev  (Prakriti Raksha Trust)
+   NGO          neer@ecosphere.dev      (Neer Sathi Foundation)
+   Community    user@ecosphere.dev      (Arnab Mukherjee — 7,840 XP)
 
    Tip: open /login and use any of the accounts above.
 `);

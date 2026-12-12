@@ -27,9 +27,9 @@ cd eco_sphere
 4. Start the development server: npm run dev
 
 🧪 Demo Data
-Fill an empty development database with a presentation-ready dataset
-(13 projects, 117 volunteer signups, 10 funding requests, 10 public issues,
-workspaces with photos/notices/attendance, and a populated community feed):
+Fill an empty development database with a presentation-ready, Kolkata-focused
+dataset (13 projects, 117 volunteer signups, 10 funding requests, 10 public
+issues, workspaces with photos/notices/attendance, and a populated feed):
 
 ```
 pnpm install
@@ -43,11 +43,11 @@ password `Demo@1234`:
 
 | Role       | Email                   | Profile                        |
 | ---------- | ----------------------- | ------------------------------ |
-| Government | gov@ecosphere.dev       | Dr. Meera Kapoor               |
-| NGO        | ngo@ecosphere.dev       | Green Bharat Foundation        |
-| NGO        | prakriti@ecosphere.dev  | Prakriti Sanrakshan Trust      |
-| NGO        | neer@ecosphere.dev      | Neer Foundation                |
-| Community  | user@ecosphere.dev      | Aarav Mehta (7,840 XP)         |
+| Government | gov@ecosphere.dev       | Dr. Anirban Chatterjee         |
+| NGO        | ngo@ecosphere.dev       | Sabuj Bangla Foundation        |
+| NGO        | prakriti@ecosphere.dev  | Prakriti Raksha Trust          |
+| NGO        | neer@ecosphere.dev      | Neer Sathi Foundation          |
+| Community  | user@ecosphere.dev      | Arnab Mukherjee (7,840 XP)     |
 
 📁 Project Structure
 
