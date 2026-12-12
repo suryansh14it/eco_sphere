@@ -6,6 +6,7 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "next lint",
+    "seed": "tsx scripts/seed-demo.ts",
     "start": "next start"
   },
   "dependencies": {
@@ -82,6 +83,7 @@
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5",
     "tailwindcss": "^4.1.9",
+    "tsx": "^4.23.15",
     "tw-animate-css": "1.3.3",
     "typescript": "^5.9.2"
   }

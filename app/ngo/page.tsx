@@ -37,7 +37,7 @@ import {
   Building,
   HandHeart
 } from "lucide-react"
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useMemo } from "react"
 import Link from "next/link"
 import { useToast } from "@/hooks/use-toast"
 
@@ -177,6 +177,65 @@ export default function NGODashboard() {
     );
   }, [fundingRequests, user]);
 
+  // Dashboard numbers are derived from this NGO's own undertakings and funding
+  // trail, so the overview always matches the project lists below it.
+  const stats = useMemo(() => {
+    const allManaged = [...managedLive, ...managedCompleted];
+    const volunteerProjects = allManaged.filter((i) => i.kind === "volunteer");
+    const liveVolunteers = managedLive.filter((i) => i.kind === "volunteer");
+    const completedVolunteers = managedCompleted.filter((i) => i.kind === "volunteer");
+    const adoptedIssues = allManaged.filter((i) => i.kind === "issue");
+    const activeVolunteers = new Set(
+      allManaged.flatMap((i) => (i.members || []).map((m: any) => m.userId))
+    ).size;
+    const signups = allManaged.reduce(
+      (sum, i) => sum + (i.memberCount || i.members?.length || 0),
+      0
+    );
+    const photos = allManaged.reduce((sum, i) => sum + (i.media?.length || 0), 0);
+
+    const lakhs = (raw: any) => {
+      const value = parseFloat(String(raw || "").replace(/[^0-9.]/g, "")) || 0;
+      return /cr/i.test(String(raw || "")) ? value * 100 : value;
+    };
+    const requested = fundingRequests.reduce((sum, r) => sum + lakhs(r.projectFunding), 0);
+    const approved = fundingRequests.reduce((sum, r) => sum + lakhs(r.approvedFunding), 0);
+    const funded = fundingRequests.filter((r) => r.status === "funded");
+    const released = funded.reduce(
+      (sum, r) => sum + lakhs(r.approvedFunding || r.projectFunding),
+      0
+    );
+    const commission = funded.reduce((sum, r) => {
+      const pct = parseFloat(String(r.ngoCommission || "").replace(/[^0-9.]/g, "")) || 0;
+      return sum + lakhs(r.approvedFunding || r.projectFunding) * (pct / 100);
+    }, 0);
+    const pending = fundingRequests.filter((r) => r.status !== "funded").length;
+    const totalVolunteerProjects = liveVolunteers.length + completedVolunteers.length;
+    const completionRate = totalVolunteerProjects
+      ? Math.round((completedVolunteers.length / totalVolunteerProjects) * 100)
+      : 0;
+    const format = (value: number) =>
+      value >= 100 ? `₹${(value / 100).toFixed(2)}Cr` : `₹${Math.round(value)}L`;
+
+    return {
+      volunteerProjects,
+      liveVolunteers,
+      completedVolunteers,
+      adoptedIssues,
+      activeVolunteers,
+      signups,
+      photos,
+      requested,
+      approved,
+      released,
+      commission,
+      pending,
+      fundedCount: funded.length,
+      completionRate,
+      format,
+    };
+  }, [managedLive, managedCompleted, fundingRequests]);
+
   // Show loading only while auth provider is loading
   if (loading) {
     return (
@@ -290,10 +349,10 @@ export default function NGODashboard() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm text-muted-foreground">Ongoing Projects</p>
-                        <p className="text-2xl font-bold text-purple-600">48</p>
+                        <p className="text-2xl font-bold text-purple-600">{stats.liveVolunteers.length}</p>
                         <p className="text-xs text-emerald-600 flex items-center mt-1">
                           <TrendingUp className="w-3 h-3 mr-1" />
-                          +8 this month
+                          +{stats.completedVolunteers.length} completed
                         </p>
                       </div>
                       <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
@@ -308,10 +367,10 @@ export default function NGODashboard() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm text-muted-foreground">Active Volunteers</p>
-                        <p className="text-2xl font-bold text-pink-600">1,547</p>
+                        <p className="text-2xl font-bold text-pink-600">{stats.activeVolunteers}</p>
                         <p className="text-xs text-emerald-600 flex items-center mt-1">
                           <TrendingUp className="w-3 h-3 mr-1" />
-                          +126 this week
+                          across {stats.volunteerProjects.length} projects
                         </p>
                       </div>
                       <div className="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center">
@@ -326,10 +385,10 @@ export default function NGODashboard() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm text-muted-foreground">Total Funding Raised</p>
-                        <p className="text-2xl font-bold text-emerald-600">₹73.9Cr</p>
+                        <p className="text-2xl font-bold text-emerald-600">{stats.format(stats.released)}</p>
                         <p className="text-xs text-emerald-600 flex items-center mt-1">
                           <TrendingUp className="w-3 h-3 mr-1" />
-                          +₹28.2Cr this quarter
+                          {stats.fundedCount} payment{stats.fundedCount === 1 ? "" : "s"} released
                         </p>
                       </div>
                       <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
@@ -343,11 +402,11 @@ export default function NGODashboard() {
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-muted-foreground">Research Partnerships</p>
-                        <p className="text-2xl font-bold text-blue-600">18</p>
+                        <p className="text-sm text-muted-foreground">Funding Requests</p>
+                        <p className="text-2xl font-bold text-blue-600">{fundingRequests.length}</p>
                         <p className="text-xs text-emerald-600 flex items-center mt-1">
                           <TrendingUp className="w-3 h-3 mr-1" />
-                          +6 new partnerships
+                          {stats.pending} awaiting decision
                         </p>
                       </div>
                       <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
@@ -364,25 +423,25 @@ export default function NGODashboard() {
                   <CardHeader className="pb-3">
                     <CardTitle className="text-lg font-serif flex items-center gap-2">
                       <TrendingUp className="w-5 h-5 text-green-600" />
-                      Environmental Impact
+                      Programme Snapshot
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">CO₂ Reduced</span>
-                      <span className="text-lg font-bold text-green-600">2.4M tons</span>
+                      <span className="text-sm text-muted-foreground">Completed projects</span>
+                      <span className="text-lg font-bold text-green-600">{stats.completedVolunteers.length}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">Trees Planted</span>
-                      <span className="text-lg font-bold text-green-600">450K</span>
+                      <span className="text-sm text-muted-foreground">Live projects</span>
+                      <span className="text-lg font-bold text-green-600">{stats.liveVolunteers.length}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">Water Saved</span>
-                      <span className="text-lg font-bold text-blue-600">85M liters</span>
+                      <span className="text-sm text-muted-foreground">Adopted issues</span>
+                      <span className="text-lg font-bold text-blue-600">{stats.adoptedIssues.length}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">Waste Diverted</span>
-                      <span className="text-lg font-bold text-purple-600">12K tons</span>
+                      <span className="text-sm text-muted-foreground">Field photos</span>
+                      <span className="text-lg font-bold text-purple-600">{stats.photos}</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -396,20 +455,20 @@ export default function NGODashboard() {
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">Research Projects</span>
-                      <span className="text-lg font-bold text-teal-600">₹45.2Cr</span>
+                      <span className="text-sm text-muted-foreground">Funding requested</span>
+                      <span className="text-lg font-bold text-teal-600">{stats.format(stats.requested)}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">Community Initiatives</span>
-                      <span className="text-lg font-bold text-purple-600">₹28.7Cr</span>
+                      <span className="text-sm text-muted-foreground">Approved</span>
+                      <span className="text-lg font-bold text-purple-600">{stats.format(stats.approved)}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">Commission Earned</span>
-                      <span className="text-lg font-bold text-green-600">₹1.8Cr</span>
+                      <span className="text-sm text-muted-foreground">Released</span>
+                      <span className="text-lg font-bold text-green-600">{stats.format(stats.released)}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">Available Funds</span>
-                      <span className="text-lg font-bold text-blue-600">₹12.3Cr</span>
+                      <span className="text-sm text-muted-foreground">Commission earned</span>
+                      <span className="text-lg font-bold text-blue-600">{stats.format(stats.commission)}</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -423,20 +482,20 @@ export default function NGODashboard() {
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">People Impacted</span>
-                      <span className="text-lg font-bold text-pink-600">2.8M</span>
+                      <span className="text-sm text-muted-foreground">Volunteers engaged</span>
+                      <span className="text-lg font-bold text-pink-600">{stats.activeVolunteers}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">Communities Served</span>
-                      <span className="text-lg font-bold text-purple-600">342</span>
+                      <span className="text-sm text-muted-foreground">Volunteer signups</span>
+                      <span className="text-lg font-bold text-purple-600">{stats.signups}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">Educational Programs</span>
-                      <span className="text-lg font-bold text-blue-600">1,234</span>
+                      <span className="text-sm text-muted-foreground">Adopted issues</span>
+                      <span className="text-lg font-bold text-blue-600">{stats.adoptedIssues.length}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">Awareness Events</span>
-                      <span className="text-lg font-bold text-orange-600">89</span>
+                      <span className="text-sm text-muted-foreground">Completion rate</span>
+                      <span className="text-lg font-bold text-orange-600">{stats.completionRate}%</span>
                     </div>
                   </CardContent>
                 </Card>

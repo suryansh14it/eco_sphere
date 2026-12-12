@@ -26,6 +26,29 @@ cd eco_sphere
 3. Configure environment variables:cp .env.example .env.local
 4. Start the development server: npm run dev
 
+🧪 Demo Data
+Fill an empty development database with a presentation-ready dataset
+(13 projects, 117 volunteer signups, 10 funding requests, 10 public issues,
+workspaces with photos/notices/attendance, and a populated community feed):
+
+```
+pnpm install
+pnpm seed
+pnpm dev
+```
+
+`pnpm seed` reads `MONGODB_URI` from `.env.local` and only replaces documents
+owned by the demo accounts, so it is safe to re-run. Demo logins all use the
+password `Demo@1234`:
+
+| Role       | Email                   | Profile                        |
+| ---------- | ----------------------- | ------------------------------ |
+| Government | gov@ecosphere.dev       | Dr. Meera Kapoor               |
+| NGO        | ngo@ecosphere.dev       | Green Bharat Foundation        |
+| NGO        | prakriti@ecosphere.dev  | Prakriti Sanrakshan Trust      |
+| NGO        | neer@ecosphere.dev      | Neer Foundation                |
+| Community  | user@ecosphere.dev      | Aarav Mehta (7,840 XP)         |
+
 📁 Project Structure
 
 eco_sphere/
