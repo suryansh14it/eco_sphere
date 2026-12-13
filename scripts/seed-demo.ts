@@ -370,7 +370,7 @@ async function main() {
       userName: demoUser.name,
       userEmail: demoUser.email,
       itemId: "enamel-pins",
-      itemName: "Enamel Pin Set",
+      itemName: "Mangrove Leaf Pin",
       category: "accessories",
       xpCost: 400,
       status: "delivered",

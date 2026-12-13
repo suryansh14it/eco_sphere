@@ -123,9 +123,9 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
   },
   {
     id: 'enamel-pins',
-    name: 'Enamel Pin Set',
+    name: 'Mangrove Leaf Pin',
     description:
-      'Three hard-enamel pins — a mangrove leaf, a kingfisher and the EcoSphere badge.',
+      'A hard-enamel mangrove leaf pin with a brass rim and butterfly clasp — a small piece of the delta to wear.',
     category: 'accessories',
     xpCost: 400,
     image: '/marketplace/enamel-pins.jpg',
