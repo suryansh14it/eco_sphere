@@ -32,6 +32,7 @@ import {
   Video,
   HelpCircle,
   Landmark,
+  ShoppingBag,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -827,6 +828,12 @@ export default function UserDashboard() {
               <Trophy className="w-4 h-4 mr-3" />
               {t.communityLeaderboard}
             </Button>
+            <Link href="/marketplace">
+              <Button variant="ghost" className="w-full justify-start hover:bg-emerald-50">
+                <ShoppingBag className="w-4 h-4 mr-3" />
+                XP Marketplace
+              </Button>
+            </Link>
             <Button
               variant={activeSection === "education-hub" ? "default" : "ghost"}
               className={`w-full justify-start ${
@@ -969,6 +976,13 @@ export default function UserDashboard() {
                         );
                       })()}
                     </div>
+
+                    <Link href="/marketplace" className="block">
+                      <Button className="w-full bg-emerald-600 hover:bg-emerald-700">
+                        <ShoppingBag className="w-4 h-4 mr-2" />
+                        Spend XP in the marketplace
+                      </Button>
+                    </Link>
                   </div>
                 </CardContent>
               </Card>

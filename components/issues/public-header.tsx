@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Leaf, Plus, LayoutDashboard, LogIn, LogOut } from "lucide-react";
+import {
+  Leaf,
+  Plus,
+  LayoutDashboard,
+  LogIn,
+  LogOut,
+  ShoppingBag,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/auth-provider";
 
@@ -44,6 +51,12 @@ export function PublicHeader() {
             <Button variant="ghost" size="sm" className="text-emerald-800">
               <Plus className="mr-1 h-4 w-4" />
               Report
+            </Button>
+          </Link>
+          <Link href="/marketplace">
+            <Button variant="ghost" size="sm" className="text-emerald-800">
+              <ShoppingBag className="mr-1 h-4 w-4" />
+              Marketplace
             </Button>
           </Link>
           <Link href={dashboardHref}>

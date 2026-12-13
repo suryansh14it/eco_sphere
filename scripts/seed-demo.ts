@@ -137,6 +137,7 @@ async function main() {
   const { default: NGOLocalInitiative } = await import("@/models/NgoFundRequest");
   const { default: Issue } = await import("@/models/Issue");
   const { default: IssueUpdate } = await import("@/models/IssueUpdate");
+  const { default: RewardRedemption } = await import("@/models/RewardRedemption");
   const { heuristicProjectValidation } = await import("@/lib/project-validation");
 
   await connectDB();
@@ -198,6 +199,7 @@ async function main() {
       : null,
     oldIssueIds.length ? IssueUpdate.deleteMany({ issueId: { $in: oldIssueIds } }) : null,
     oldIssueIds.length ? Issue.deleteMany({ _id: { $in: oldIssueIds } }) : null,
+    oldIds.length ? RewardRedemption.deleteMany({ userId: { $in: oldIds } }) : null,
     oldProjectIds.length ? Project.deleteMany({ _id: { $in: oldProjectIds } }) : null,
     oldIds.length ? User.deleteMany({ _id: { $in: oldIds } }) : null,
   ]);
@@ -348,6 +350,49 @@ async function main() {
     activity("educational_content", "Completed the circular economy reading list", 30, 2),
   ] as any;
   await demoUser.save();
+
+  // Marketplace history for the primary demo account. The seeded XP above is
+  // the remaining balance; these orders are older and already settled.
+  const seededRedemptions = await RewardRedemption.create([
+    {
+      userId: String(demoUser._id),
+      userName: demoUser.name,
+      userEmail: demoUser.email,
+      itemId: "seed-pencils",
+      itemName: "Plantable Seed Pencils",
+      category: "stationery",
+      xpCost: 350,
+      status: "delivered",
+      deliveryNote: "Left with the Ballygunge society office",
+    },
+    {
+      userId: String(demoUser._id),
+      userName: demoUser.name,
+      userEmail: demoUser.email,
+      itemId: "enamel-pins",
+      itemName: "Enamel Pin Set",
+      category: "accessories",
+      xpCost: 400,
+      status: "delivered",
+    },
+    {
+      userId: String(demoUser._id),
+      userName: demoUser.name,
+      userEmail: demoUser.email,
+      itemId: "organic-tee",
+      itemName: "EcoSphere Organic Tee",
+      category: "apparel",
+      xpCost: 2400,
+      status: "shipped",
+      deliveryNote: "Size M, Ballygunge, Kolkata 700019",
+    },
+  ]);
+  for (let i = 0; i < seededRedemptions.length; i++) {
+    await RewardRedemption.collection.updateOne(
+      { _id: seededRedemptions[i]._id },
+      { $set: { createdAt: daysAgo([48, 26, 9][i]), updatedAt: daysAgo([44, 22, 6][i]) } }
+    );
+  }
 
   // ---------------------------------------------------------------- projects
   const owners: Record<string, any> = { green: ngoGreen, prakriti: ngoPrakriti, neer: ngoNeer, gov };
