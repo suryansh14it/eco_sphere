@@ -238,14 +238,26 @@ function durationDays(input: ProjectValidationInput): number | null {
 
 function durationLabel(days: number | null): string {
   if (!days) return '';
-  if (days >= 300) return `${Math.round(days / 30)}-month`;
-  if (days >= 60) return `${Math.round(days / 30)}-month`;
-  return `${days}-day`;
+  if (days >= 60) {
+    const months = Math.round(days / 30);
+    return `${months} month${months === 1 ? '' : 's'}`;
+  }
+  return `${days} day${days === 1 ? '' : 's'}`;
 }
 
 interface ExtractedMetric {
   label: string;
   value: string;
+}
+
+function tidyMetricValue(raw: string): string {
+  const cleaned = raw.replace(/-/g, " ").replace(/\s+/g, " ").trim();
+  const count = Number((cleaned.match(/^[\d,.]+/)?.[0] || "0").replace(/,/g, ""));
+  if (count === 1) return cleaned;
+  return cleaned.replace(
+    /\b(sapling|tree|seedling|tonne|school|student|household|volunteer|ward|village)\b/i,
+    (word) => `${word}s`
+  );
 }
 
 function extractMetrics(text: string): ExtractedMetric[] {
@@ -265,7 +277,10 @@ function extractMetrics(text: string): ExtractedMetric[] {
     const match = text.match(pattern);
     if (!match || seen.has(label)) continue;
     seen.add(label);
-    found.push({ label, value: match[0].replace(/\s+/g, ' ').trim() });
+    found.push({
+      label,
+      value: tidyMetricValue(match[0]),
+    });
   }
   return found.slice(0, 4);
 }
@@ -356,7 +371,7 @@ function buildSummary(
       ? `and the workspace shows ${progress}% delivery progress`
       : 'with delivery still at the planning stage';
   const metricPhrase = metrics.length
-    ? ` The brief quantifies ${metrics[0].value.toLowerCase()}, which gives reviewers something concrete to check.`
+    ? ` The brief sets a target of ${metrics[0].value.toLowerCase()}, which gives reviewers something concrete to check.`
     : ' No quantified outcome is published yet, so impact will be judged mostly on narrative reporting.';
   const durationPhrase = days ? ` The stated window is about ${durationLabel(days)}.` : '';
 
@@ -577,7 +592,7 @@ function buildRisks(
   if (context.days && context.days > 270) {
     risks.push({
       title: 'Seasonal and attrition exposure',
-      detail: `A ${durationLabel(context.days)} window spans monsoon and festival cycles, both of which can interrupt field work and volunteer availability.`,
+      detail: `A window of about ${durationLabel(context.days)} spans monsoon and festival cycles, both of which can interrupt field work and volunteer availability.`,
       severity: 'medium',
     });
   }
