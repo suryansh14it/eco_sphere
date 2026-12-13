@@ -33,6 +33,7 @@ import { cn } from "@/lib/utils";
 import {
   MARKETPLACE_CATEGORIES,
   marketplaceCategoryLabel,
+  marketplaceItem,
   type MarketplaceCategory,
   type MarketplaceItem,
 } from "@/lib/marketplace-catalog";
@@ -332,10 +333,15 @@ export default function MarketplacePage() {
                   key={item.id}
                   className="group flex flex-col overflow-hidden border-emerald-100 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
                 >
-                  <div className="relative flex h-32 items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-purple-50 text-6xl">
-                    <span aria-hidden>{item.emoji}</span>
+                  <div className="relative -mt-6 aspect-square overflow-hidden bg-emerald-50">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
                     {item.tag && (
-                      <span className="absolute left-3 top-3 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+                      <span className="absolute left-3 top-3 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white shadow-sm">
                         {item.tag}
                       </span>
                     )}
@@ -429,15 +435,25 @@ export default function MarketplacePage() {
               <div className="mt-4 space-y-3">
                 {data.redemptions.map((redemption) => {
                   const meta = STATUS_META[redemption.status];
+                  const catalogItem = marketplaceItem(redemption.itemId);
                   return (
                     <div
                       key={redemption.id}
                       className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-100 bg-white px-4 py-3"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50">
-                          <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                        </span>
+                        {catalogItem?.image ? (
+                          <img
+                            src={catalogItem.image}
+                            alt={redemption.itemName}
+                            loading="lazy"
+                            className="h-12 w-12 rounded-lg object-cover"
+                          />
+                        ) : (
+                          <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-emerald-50">
+                            <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                          </span>
+                        )}
                         <div>
                           <p className="font-medium text-emerald-950">
                             {redemption.itemName}
@@ -461,6 +477,11 @@ export default function MarketplacePage() {
             )}
           </section>
         )}
+
+        <p className="mt-10 text-center text-xs text-stone-400">
+          Product photography from Unsplash, Wikimedia Commons and Flickr
+          contributors.
+        </p>
       </main>
 
       <AlertDialog

@@ -18,7 +18,9 @@ export interface MarketplaceItem {
   description: string;
   category: MarketplaceCategory;
   xpCost: number;
-  /** Small visual used by the marketplace card. */
+  /** Local product photograph served from /public/marketplace. */
+  image: string;
+  /** Fallback visual and category icon. */
   emoji: string;
   /** Short merchandising note, e.g. "Limited drop". */
   tag?: string;
@@ -43,6 +45,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       'GOTS-certified organic cotton t-shirt with the EcoSphere leaf mark. Unisex fit, sizes S–XXL.',
     category: 'apparel',
     xpCost: 2400,
+    image: '/marketplace/organic-tee.jpg',
     emoji: '👕',
     tag: 'Most redeemed',
   },
@@ -53,6 +56,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       'Brushed-fleece hoodie made from 80% recycled cotton. Warm enough for early-morning wetland surveys.',
     category: 'apparel',
     xpCost: 4200,
+    image: '/marketplace/sabuj-hoodie.jpg',
     emoji: '🧥',
     tag: 'Limited drop',
   },
@@ -63,6 +67,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       'Six-panel cap woven from recycled PET bottles, with an adjustable strap and embroidered leaf.',
     category: 'apparel',
     xpCost: 1600,
+    image: '/marketplace/recycled-cap.jpg',
     emoji: '🧢',
   },
   {
@@ -72,6 +77,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       'Sturdy handloom tote for market runs and clean-up drives. Replaces roughly 300 plastic bags a year.',
     category: 'apparel',
     xpCost: 1200,
+    image: '/marketplace/cotton-tote.jpg',
     emoji: '👜',
   },
   {
@@ -81,6 +87,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       'Pack of five pencils with a seed capsule at the tip. Plant the stub and grow basil, tomato or marigold.',
     category: 'stationery',
     xpCost: 350,
+    image: '/marketplace/seed-pencils.jpg',
     emoji: '✏️',
     tag: 'Best value',
   },
@@ -91,6 +98,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       'Refillable bamboo pens with smooth black ink. Plastic-free barrel, made by a Kolkata craft workshop.',
     category: 'stationery',
     xpCost: 500,
+    image: '/marketplace/bamboo-pens.jpg',
     emoji: '🖊️',
   },
   {
@@ -100,6 +108,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       'A5 notebook with 160 pages of 100% recycled paper. Dot-grid pages for field notes and sketches.',
     category: 'stationery',
     xpCost: 900,
+    image: '/marketplace/recycled-notebook.jpg',
     emoji: '📒',
   },
   {
@@ -109,6 +118,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       'Twelve weatherproof stickers featuring Kolkata’s wetlands, mangroves and urban birds.',
     category: 'stationery',
     xpCost: 250,
+    image: '/marketplace/sticker-pack.jpg',
     emoji: '🏷️',
   },
   {
@@ -118,6 +128,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       'Three hard-enamel pins — a mangrove leaf, a kingfisher and the EcoSphere badge.',
     category: 'accessories',
     xpCost: 400,
+    image: '/marketplace/enamel-pins.jpg',
     emoji: '📌',
   },
   {
@@ -127,6 +138,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       '750 ml double-wall bottle that keeps water cold for 24 hours. Replaces single-use bottles at every drive.',
     category: 'accessories',
     xpCost: 3200,
+    image: '/marketplace/steel-bottle.jpg',
     emoji: '🧴',
     tag: 'Plastic-free',
   },
@@ -137,6 +149,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       'Lightweight mesh bags for vegetables and grains. A simple switch that keeps plastic out of the Hooghly.',
     category: 'home',
     xpCost: 700,
+    image: '/marketplace/produce-bags.jpg',
     emoji: '🥕',
   },
   {
@@ -146,6 +159,7 @@ export const MARKETPLACE_ITEMS: MarketplaceItem[] = [
       'Hand-thrown Bengal terracotta pot with a drainage tray — perfect for a balcony native plant.',
     category: 'home',
     xpCost: 1800,
+    image: '/marketplace/terracotta-planter.jpg',
     emoji: '🪴',
   },
 ];
