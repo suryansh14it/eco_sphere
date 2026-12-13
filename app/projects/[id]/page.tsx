@@ -183,6 +183,25 @@ export default function ProjectDetailPage() {
   const statusMeta = projectStatusMeta(project.status);
   const linkedIssues = project.issueIds || [];
 
+  const projectLocation = project.location;
+  const hasProjectCoordinates =
+    typeof projectLocation?.latitude === "number" &&
+    typeof projectLocation?.longitude === "number";
+  const projectMapSrc = hasProjectCoordinates
+    ? `https://www.openstreetmap.org/export/embed.html?bbox=${
+        projectLocation!.longitude! - 0.01
+      },${projectLocation!.latitude! - 0.01},${
+        projectLocation!.longitude! + 0.01
+      },${projectLocation!.latitude! + 0.01}&layer=mapnik&marker=${
+        projectLocation!.latitude
+      },${projectLocation!.longitude}`
+    : "";
+  const projectMapLink = hasProjectCoordinates
+    ? `https://www.openstreetmap.org/?mlat=${projectLocation!.latitude}&mlon=${
+        projectLocation!.longitude
+      }#map=16/${projectLocation!.latitude}/${projectLocation!.longitude}`
+    : "";
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-purple-50">
       <PublicHeader />
@@ -277,6 +296,49 @@ export default function ProjectDetailPage() {
                 </p>
               </CardContent>
             </Card>
+
+            {projectMapSrc && (
+              <Card className="overflow-hidden border-emerald-100">
+                <CardHeader className="pb-3">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <CardTitle className="flex items-center gap-2 font-serif text-lg">
+                        <MapPin className="h-4 w-4 text-emerald-600" />
+                        Project area
+                      </CardTitle>
+                      <p className="mt-1 text-sm text-stone-600">
+                        {project.location?.address ||
+                          locationLabel(project.location) ||
+                          "Project site"}
+                      </p>
+                      {(project.location?.district || project.location?.state) && (
+                        <p className="text-xs text-stone-500">
+                          {[project.location?.district, project.location?.state]
+                            .filter(Boolean)
+                            .join(", ")}
+                        </p>
+                      )}
+                    </div>
+                    <a
+                      href={projectMapLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs font-medium text-emerald-700 hover:underline"
+                    >
+                      Open in OpenStreetMap
+                    </a>
+                  </div>
+                </CardHeader>
+                <CardContent className="p-0">
+                  <iframe
+                    title={`Map of ${project.title}`}
+                    src={projectMapSrc}
+                    className="h-64 w-full border-y border-emerald-100"
+                    loading="lazy"
+                  />
+                </CardContent>
+              </Card>
+            )}
 
             {linkedIssues.length > 0 && (
               <Card className="border-emerald-100 bg-emerald-50/40">

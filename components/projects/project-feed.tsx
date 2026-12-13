@@ -67,7 +67,13 @@ export interface ProjectItem {
   description: string;
   category: string;
   ngo: { id: string; name: string; email: string };
-  location?: { address?: string; district?: string; state: string } | null;
+  location?: {
+    address?: string;
+    district?: string;
+    state?: string;
+    latitude?: number;
+    longitude?: number;
+  } | null;
   startsAt?: string | null;
   endsAt?: string | null;
   status: string;
